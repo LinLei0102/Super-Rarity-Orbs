@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Rarity Orbs</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/ball7.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Lexend+Deca:wght@100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <section id="passiveWeatherPanel" class="passiveWeatherPanel" aria-label="Passive weather">
+        <div class="passiveWeatherLine">
+            <strong>Active Weather:</strong>
+            <span id="passiveWeatherActive">None</span>
+            <span id="passiveWeatherCooldown">Next roll in 3:00</span>
+        </div>
+        <div class="passiveWeatherLine passiveWeatherBoostLine">
+            <strong>Boost:</strong>
+            <span id="passiveWeatherBoost">None</span>
+        </div>
+    </section>
+    <div id="gameProgressBars" class="gameProgressBars" aria-label="Progress">
+        <div id="rebirthProgressRow" class="gameProgressRow" hidden>
+            <div class="gameProgressHeading">
+                <span id="rebirthProgressLabel">Progress to Rebirth 1</span>
+            </div>
+            <div class="gameProgressTrack rebirthProgressTrack" role="progressbar" aria-label="Rebirth progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="rebirthProgressFill" class="gameProgressFill"></div>
+                <span id="rebirthProgressValue" class="rebirthProgressValue">$0 / $5,000 · 0%</span>
+            </div>
+        </div>
+    </div>
+    <div id="boardContainer">
+        <div id="field">
+            <p id="mult1" style="position:absolute; bottom:4px; left:23px; margin:0; z-index:1">x2.0</p>
+            <p id="mult2" style="position:absolute; bottom:4px; left:97px; margin:0; z-index:1">x1.0</p>
+            <p id="mult3" style="position:absolute; bottom:4px; left:186px; margin:0; z-index:1">x1.5</p>
+            <p id="mult4" style="position:absolute; bottom:4px; left:276px; margin:0; z-index:1">x1.0</p>
+            <p id="mult5" style="position:absolute; bottom:4px; left:350px; margin:0; z-index:1">x2.0</p>
+            <p id="multLeft"
+                style="position:absolute; bottom:320px; left:25px; margin:0; z-index:1; display:none; color: #cc8899">
+                x10.0</p>
+            <p id="multRight"
+                style="position:absolute; bottom:320px; left:350px; margin:0; z-index:1; display:none; color: #cc8899">
+                x10.0</p>
+        </div>
+        <div id="orbCapContainer">
+            <p id="orbCapText">Base Spawn Cap: 0 / 50 (Any Spawner)</p>
+            <p id="SUPERorbCapText">Super Spawn Cap: 0 / 10 (Only Spawners 5+)</p>
+            <p id="criticalDropChanceText" title="Applies to Money, Diamonds, or Weather Points">Critical Drop Chance: 1% · 5x reward</p>
+        </div>
+        <div id="extraStats">
+            <p id="extraStatsMPS">Average Money/sec: $0</p>
+            <p id="extraStatsDPS">Average Diamonds/sec: 0</p>
+        </div>
+    </div>
+    <div id="info">
+        <p style="font-size: 48px" id="money">Money: $0</p>
+        <p style="font-size: 24px" id="multiplier">Money multiplier: x1.0</p>
+        <p style="font-size: 24px" id="luck">Luck: x1.0</p>
+        <p style="font-size: 24px" id="diamondMult">Diamond Multiplier: x1.0</p>
+        <p style="font-size: 36px; color: #bff; margin-top: 20px" id="diamonds">Diamonds: 0</p>
+        <p style="font-size: 24px; color: #bff" id="diamondChance">Diamond chance: 1.00%</p>
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <button id="increaseMultiplierButton" onclick="increaseMultiplier()">Increase money multiplier<br>x1.00 >>
+            x1.15<br>Costs $50</button>
+        <button id="increaseLuckButton" onclick="increaseLuck()">Increase base luck<br>x1.00 >> x1.20<br>Costs
+            $100</button>
+        <button id="increaseDiamondChanceButton" onclick="increaseDiamondChance()">Increase diamond chance<br>1.00% >>
+            1.10%<br>Costs $500</button>
+        <button id="xLuckBODiamondButton" onclick="xLuckBODiamondUp()">Multiply luck further! (Keep on Tier)<br>x1.00 >>
+            x1.10<br>Costs 200 Diamonds</button>
+        <div id="maxBuyButtonsArea" style="display: none;">
+            <button id="maxBuyMainButton" class="maxBuyButton" onclick="maxBuyMain()" style="display: none">Max Buy Main
+                Upgrades</button>
+            <button id="maxBuyAllSpawnersButton" class="maxBuyButton" onclick="maxBuyAllSpawners()"
+                style="display: none">Max Buy All Spawner Upgrades</button>
+            <button id="maxBuyMain+Spawners" class="maxBuyButton" onclick="maxBuyALL()"
+                style="display: none">Max Buy Main and all Spawner Upgrades</button>
+        </div>
+        <button id="unlockRebirthButton" onclick="unlockRebirth()">Unlock rebirth<br>Costs 50 diamonds</button>
+        <button id="unlockBoostsButton" onclick="unlockBoosts()">Unlock boosts<br>Costs 250 diamonds</button>
+        <button id="unlockRBM" onclick="unlockRBM()">Total rarities unlocked boost Money<br>Costs 800
+            diamonds</button>
+        <button id="unlockTierButton" onclick="unlockTier()">Unlock Tiers<br>Costs 1,600 diamonds and Rebirth
+            15</button>
+        <button id="unlockWeatherButton" onclick="unlockWeather()">Unlock Weather (v0.5) and other ways to gain
+            TP<br>Costs 8,000 Diamonds and Tier 2</button>
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <div class="spawnerTab">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p style="font-size: 36px; margin: 0;">Spawner 1</p>
+                <button class="maxBuySpawnerButton" onclick="maxBuySpawner(1)" style="display: none">Max Buy</button>
+            </div>
+            <p class="spawnerInterval" style="font-size: 16px">Spawn interval: 1.000s</p>
+        <p class="spawnerLuck" style="font-size: 16px">Spawner Luck: x1.00 | x1.00 vs Spawner 1</p>
+            <button class="decreaseIntervalButton" onclick="decreaseInterval(1)">Decrease interval<br>1.000s >>
+                0.950s<br>Costs $250</button>
+            <button class="increaseSpawnerLuckButton" onclick="increaseSpawnerLuck(1)">Increase Spawner luck<br>x1.00 >>
+                x1.10<br>Costs $2,000</button>
+        </div>
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <div class="spawnerTab" style="display: none">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p style="font-size: 36px; margin: 0;">Spawner 2</p>
+                <button class="maxBuySpawnerButton" onclick="maxBuySpawner(2)" style="display: none">Max Buy</button>
+            </div>
+            <p class="spawnerInterval" style="font-size: 16px">Spawn interval: 2.000s</p>
+            <p class="spawnerLuck" style="font-size: 16px">Spawner Luck: x1.50 • x1.50 vs Spawner 1</p>
+            <button class="decreaseIntervalButton" onclick="decreaseInterval(2)">Decrease interval<br>2.000s >>
+                1.900s<br>Costs $1,500</button>
+            <button class="increaseSpawnerLuckButton" onclick="increaseSpawnerLuck(2)">Increase Spawner luck<br>x1.50 >>
+                x1.65<br>Costs $8,000</button>
+        </div>
+        <button class="spawnerTabBuyButton" onclick="buySpawner(2)">Buy spawner 2<br>Costs $1,000</button>
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <div class="spawnerTab" style="display: none">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p style="font-size: 36px; margin: 0;">Spawner 3</p>
+                <button class="maxBuySpawnerButton" onclick="maxBuySpawner(3)" style="display: none">Max Buy</button>
+            </div>
+            <p class="spawnerInterval" style="font-size: 16px">Spawn interval: 4.000s</p>
+            <p class="spawnerLuck" style="font-size: 16px">Spawner Luck: x2.50 • x2.50 vs Spawner 1</p>
+            <button class="decreaseIntervalButton" onclick="decreaseInterval(3)">Decrease interval<br>4.000s >>
+                3.800s<br>Costs $25,000</button>
+            <button class="increaseSpawnerLuckButton" onclick="increaseSpawnerLuck(3)">Increase Spawner luck<br>x2.50 >>
+                x2.75<br>Costs $75,000</button>
+        </div>
+        <button class="spawnerTabBuyButton" onclick="buySpawner(3)">Buy spawner 3<br>Costs $20,000</button>
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <div class="spawnerTab" style="display: none">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p style="font-size: 36px; margin: 0;">Spawner 4</p>
+                <button class="maxBuySpawnerButton" onclick="maxBuySpawner(4)" style="display: none">Max Buy</button>
+            </div>
+            <p class="spawnerInterval" style="font-size: 16px">Spawn interval: 10.000s</p>
+            <p class="spawnerLuck" style="font-size: 16px">Spawner Luck: x10.00 • x10.00 vs Spawner 1</p>
+            <button class="decreaseIntervalButton" onclick="decreaseInterval(4)">Decrease interval<br>10.000s >>
+                9.500s<br>Costs $10B</button>
+            <button class="increaseSpawnerLuckButton" onclick="increaseSpawnerLuck(4)">Increase Spawner luck<br>x10 >>
+                x11<br>Costs $1B</button>
+        </div>
+        <button class="spawnerTabBuyButton" id="spawner4" onclick="buySpawner(4)">Buy spawner 4<br>Costs $1B</button>
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <div class="spawnerTab" style="display: none">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p style="font-size: 36px; margin: 0;">Spawner 5</p>
+                <button class="maxBuySpawnerButton" onclick="maxBuySpawner(5)" style="display: none">Max Buy</button>
+            </div>
+            <p class="spawnerInterval" style="font-size: 16px">Spawn interval: 50.000s</p>
+            <p class="spawnerLuck" style="font-size: 16px">Spawner Luck: x100.00 • x100.00 vs Spawner 1</p>
+            <button class="decreaseIntervalButton" onclick="decreaseInterval(5)">Decrease interval<br>50.000s >>
+                47.500s<br>Costs $5Qd</button>
+            <button class="increaseSpawnerLuckButton" onclick="increaseSpawnerLuck(5)">Increase Spawner luck<br>x100 >>
+                x110<br>Costs $2Qd</button>
+        </div>
+        <button class="spawnerTabBuyButton" id="spawner5" onclick="buySpawner(5)">Buy spawner 5<br>Costs $1Qd</button>
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <div class="spawnerTab" style="display: none">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p style="font-size: 36px; margin: 0;">Spawner 6</p>
+                <button class="maxBuySpawnerButton" onclick="maxBuySpawner(6)" style="display: none">Max Buy</button>
+            </div>
+            <p class="spawnerInterval" style="font-size: 16px">Spawn interval: 100.000s</p>
+            <p class="spawnerLuck" style="font-size: 16px">Spawner Luck: x1,000.00 • x1,000.00 vs Spawner 1</p>
+            <button class="decreaseIntervalButton" onclick="decreaseInterval(6)">Decrease interval<br>120.000s >>
+                114.000s<br>Costs $100Qi</button>
+            <button class="increaseSpawnerLuckButton" onclick="increaseSpawnerLuck(6)">Increase Spawner luck<br>x1000 >>
+                x1100<br>Costs $10Sx</button>
+        </div>
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <div class="spawnerTab" style="display: none">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p style="font-size: 36px; margin: 0;">Spawner 7</p>
+                <button class="maxBuySpawnerButton" onclick="maxBuySpawner(7)" style="display: none">Max Buy</button>
+            </div>
+            <p class="spawnerInterval" style="font-size: 16px">Spawn interval: 180.000s</p>
+            <p class="spawnerLuck" style="font-size: 16px">Spawner Luck: x25,000.00 • x25,000.00 vs Spawner 1</p>
+            <button class="decreaseIntervalButton" onclick="decreaseInterval(7)">Decrease interval<br>180.000s >>
+                171.000s<br>Costs $100Ud</button>
+            <button class="increaseSpawnerLuckButton" onclick="increaseSpawnerLuck(7)">Increase Spawner luck<br>x25000
+                >>
+                x27500<br>Costs $1Dc</button>
+        </div>
+    </div>
+    <div id="rebirth">
+        <div id="boosts">
+            <p style="font-size: 48px">Boosts</p>
+            <hr style="background-color: #666; margin-left: 8px; margin-right: 8px"><br>
+            <p id="moneyBoostText" class="boostText" style="font-size: 24px">2x money gain - 0:00:00 (Inactive)</p>
+            <img src="img/moneyIcon.png" style="vertical-align: top; margin: 4px"><button id="boost1"
+                class="boostButton" onclick="buyBoost(1)"></button><br>
+            <img src="img/moneyIcon.png" style="vertical-align: top; margin: 4px"><button id="boost2"
+                class="boostButton" onclick="buyBoost(2)"></button><br><br>
+            <p id="luckBoostText" class="boostText" style="font-size: 24px">2x luck - 0:00:00 (Inactive)</p>
+            <img src="img/luckIcon.png" style="vertical-align: top; margin: 4px"><button id="boost3" class="boostButton"
+                onclick="buyBoost(3)"></button><br>
+            <img src="img/luckIcon.png" style="vertical-align: top; margin: 4px"><button id="boost4" class="boostButton"
+                onclick="buyBoost(4)"></button><br><br>
+            <p id="dupeBoostText" class="boostText" style="font-size: 24px">Duplicate cooldown: 0s</p>
+            <img src="img/duplicateIcon.png" style="vertical-align: top; margin: 4px"><button id="boost5"
+                class="boostButton" onclick="buyBoost(5)"></button><br><br>
+            <div id="obstacleRemoverArea" style="display: none;">
+                <p id="ruoBoostText" class="boostText" style="font-size: 24px">Obstacle Remover - 0:00:00 (Inactive)</p>
+                <img src="img/rebirthIcon.png" style="vertical-align: top; margin: 4px"><button id="boost6"
+                    class="boostButton" onclick="buyBoost(6)"></button>
+            </div>
+            <div id="autoPotionContainer">
+                <input type="checkbox" id="autoPotion" name="autoPotion" onchange="setAutoPotionEnabled(this.checked)" />
+                <label for="autoPotion" style="font-family: Lexend Deca">
+                    Auto-buy best value x2 Money/Luck potion when inactive
+                </label>
+            </div>
+            <hr style="background-color: #666; margin-left: 8px; margin-right: 8px; margin-top: 40px">
+        </div>
+        <p style="vertical-align: middle; font-size: 48px; color: #b8f; display: inline-block">Rebirth</p><img
+            src="img/rebirthIcon.png" style="vertical-align: middle">
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <p id="rebirthText" style="color: #dbf">You have rebirthed 0 times<br>Rebirth luck multiplier: x1</p>
+        <button id="rebirthButton" onclick="rebirth()">
+            <b id="rebirthButtonTitle">Rebirth</b><br>
+            <span id="rebirthCostText">$0 / $5,000</span><br>
+            <span id="rebirthLuckText">Luck x1 &gt;&gt; x2</span>
+            <span id="rebirthBulkDetails" hidden></span>
+        </button>
+        <p id="rebirthDesc" style="color: #dbf">Rebirthing will reset your money, upgrades and boost times! It will also
+            reset 10% of your diamonds</p>
+        <div id="bulkRebContainer">
+            <input type="checkbox" id="bulkReb" name="reb" value="bulkReb" />
+            <label for="bulkReb" style="font-family: Lexend Deca">
+                Bulk Rebirths
+            </label>
+        </div>
+        <div id="automation">
+            <hr style="background-color: #666; margin-left: 8px; margin-right: 8px; margin-top: 40px">
+            <p style="vertical-align: middle; font-size: 48px; color: rgb(186, 186, 186); display: inline-block">Automation</p><img
+                src="img/gear.png" style="vertical-align: middle">
+            <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+            <p id="automationptsText" style="color: rgb(240, 224, 255); font-size: 24px">You have 0 Automation Points (AP)</p>
+
+            <p style="color: rgb(154, 154, 154); font-size: 17.5px; margin-bottom: 20px; margin-top: 20px;">Automation Points is unlocked as a feature in
+                Tier 2, and well, as the name suggests, automates upgrades! Spend Automation Points on 5 Upgrades: AUTO-1 and AUTO-2 automate Main and Spawner upgrades; AUTO-3 and AUTO-4 unlock their max-buy options (requires MAX-1 and MAX-2); AUTO-5 unlocks Auto-Potion for 10,000,000 AP.<br>
+                Upgrades to AUTO-1 and 2 decrease the automation cooldown, starting at 60s. Auto-Potion chooses the best diamond value between the 1-minute and longer boosts.<br>
+                At Tier 2+, each orb has a 10% chance to award AP equal to its Rarity ID (slot and variant multipliers do not apply). From 100 Rebirths onward, Rebirths multiply each AP award, starting at x1 and increasing by x0.05 per Rebirth. This is applied before AP doubling and Weather bonuses. Whenever AP is awarded, it has a 20% chance to double; each successful double gets another 20% chance to double again, with no limit (20% for x2, 4% for x4, 0.8% for x8, and so on).
+            </p>
+
+            <div id="automationContainer" style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+                <div class="automationUpgrade" style="width: 280px; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; border: 1px solid #444;">
+                    <button id="autoUpg1" class="autoButton" onclick="buyAutomation(0)" style="width: 100%; height: 85px; margin-bottom: 10px;">Automate MAIN (Increase Money Mult, Base Luck, Diamond Chance Upgrades)<br>Cost: 1,000 AP</button>
+                    <div style="display: flex; align-items: center; margin-bottom: 10px; justify-content: center;">
+                        <input type="checkbox" id="autoToggle1" onchange="toggleAutomation(0)">
+                        <label for="autoToggle1" style="font-family: 'Lexend Deca', sans-serif; color: white; margin-left: 5px;">Enable Automation</label>
+                    </div>
+                    <div class="progressBarContainer" style="width: 100%; height: 20px; background: #333; border-radius: 10px; overflow: hidden; position: relative;">
+                        <div id="autoBar1" class="progressBar" style="width: 0%; height: 100%; background: #a0f;"></div>
+                        <span id="autoTimerText1" class="progressText" style="font-family: 'Lexend Deca', sans-serif; position: absolute; width: 100%; text-align: center; top: 0; left: 0; font-size: 12px; line-height: 20px; color: white;">60.0s</span>
+                    </div>
+                </div>
+                <div class="automationUpgrade" style="width: 280px; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; border: 1px solid #444;">
+                    <button id="autoUpg2" class="autoButton" onclick="buyAutomation(1)" style="width: 100%; height: 85px; margin-bottom: 10px;">Automate ALL Spawner Upgrades<br>Cost: 2,500 AP</button>
+                    <div style="display: flex; align-items: center; margin-bottom: 10px; justify-content: center;">
+                        <input type="checkbox" id="autoToggle2" onchange="toggleAutomation(1)">
+                        <label for="autoToggle2" style="font-family: 'Lexend Deca', sans-serif; color: white; margin-left: 5px;">Enable Automation</label>
+                    </div>
+                    <div class="progressBarContainer" style="width: 100%; height: 20px; background: #333; border-radius: 10px; overflow: hidden; position: relative;">
+                        <div id="autoBar2" class="progressBar" style="width: 0%; height: 100%; background: #a0f;"></div>
+                        <span id="autoTimerText2" class="progressText" style="font-family: 'Lexend Deca', sans-serif; position: absolute; width: 100%; text-align: center; top: 0; left: 0; font-size: 12px; line-height: 20px; color: white;">60.0s</span>
+                    </div>
+                </div>
+                <button id="autoUpg3" class="autoButton" onclick="buyAutomation(2)" style="width: 100%; height: 55px;">MAIN Automation MAX BUY (Also requires MAX-1)<br>Cost: 500,000 AP</button>
+                <button id="autoUpg4" class="autoButton" onclick="buyAutomation(3)" style="width: 100%; height: 55px;">Spawner Automation MAX BUY (Also requires MAX-2)<br>Cost: 700,000 AP</button>
+                <button id="autoUpg5" class="autoButton" onclick="buyAutomation(4)" style="width: 100%; height: 65px;">AUTO-5 Auto-Potion: buy the best value 2x Money/Luck potions<br>Cost: 10,000,000 AP</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    <div id="weather">
+        <p style="vertical-align: middle; font-size: 40px; color: #ffd500; display: inline-block">Weather</p>
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <p id="weatherText" style="color: rgb(255, 255, 255); font-size: 22.5px; margin-bottom: 20px">You have 0 Weather
+            Points (WP) (+1/orb) <br> You have a 1/250 chance of replacing a Diamond Orb with a Weather Orb</p>
+        <p style="color: rgb(154, 154, 154); font-size: 17.5px; margin-bottom: 20px">Weather is a subfeature
+            like Diamonds, where you have a 1/250 chance of replacing a Diamond Orb with a Weather Orb. <br>You can use
+            Weather Orbs to roll
+            for a Weather, where you gain temporary boosts to Cash and/or Luck based on the rarity of the Weather
+            rolled.<br>
+            You can unlock more Weathers on roll using WP, and you also can multiply your Money using WP (Upgrade resets
+            on tier). Weather Luck upgrades cost WP and unlock at Weather Rolled milestones.</p>
+        <p id="WPText" style="color: rgb(255, 255, 255); font-size: 20.5px; margin-bottom: 20px">You have 0 Weather
+            Power (WPower)<br>WPower increases the chance to replace a Diamond with a Weather Orb and Spawn Cap by 0</p>
+        <p style="color: rgb(154, 154, 154); font-size: 16.5px; margin-bottom: 20px">Weather Power is gained on roll, where you
+            gain 2^ID_Rolled Weather Power on roll.
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <div id="SWCContainer">
+            <input type="checkbox" id="SWChance" name="SWChance" value="SWChance" />
+            <label for="SWChance" style="font-family: Lexend Deca">
+                Show Weather Details
+            </label>
+            <p id="weatherDTText" style="color: rgb(255, 255, 255); font-size: 16.5px; margin-bottom: 20px"></p>
+        </div>
+        <p id="WBoost" style="color: rgb(255, 255, 255); font-size: 19.5px; margin-bottom: 20px">Weather boost: x1.00
+            Money, x1.00 Luck, x1.00 Diamonds</p>
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <button id="rollWeather" onclick="rollWeather()">Roll Weather!<br>Costs 1 WP</button>
+        <button id="newWeather" onclick="newWeather()">Unlock a new Weather that is available to be
+            rolled!<br>Currently: 1 weather available to be rolled<br>Costs 1 WP</button>
+        <button id="WPxMoney" onclick="WPxMoney()">Multiply Money! (Resets on tier)<br>x1.00 >> x1.10<br>Costs 3
+            WP</button>
+        <button id="weatherLuckUpgrade" onclick="buyWeatherLuckUpgrade()">Increase Weather Luck<br>x1.00 &gt;&gt; x1.10<br>Requires 5 Weather Rolls + 5 WP</button>
+    </div>
+    <div id="tier">
+        <p style="vertical-align: middle; font-size: 64px; color: #6b7c93; display: inline-block">Tier</p><img
+            src="img/TierUp.png" style="vertical-align: middle">
+        <hr style="background-color: #666; margin-left: 8px; margin-right: 8px">
+        <p id="tierText" style="color: rgb(201, 201, 201); font-size: 22.5px; margin-bottom: 20px">Your Tier is 0 >>
+            1<br>Tier Luck Multiplier x1 >> x3<br>Tier Money Multiplier x1 >> x2<br>Extra Spawn Cap +0 >> +10</p>
+        <p id="tierQpRespecInfo" style="color: rgb(184, 184, 184); font-size: 22.5px; margin-bottom: 20px;">Each Tier grants one free QP respec. Available: 0.</p>
+        <button id="tierButton" style="font-size: 22.5px; margin-bottom: 20px" onclick="tier()"><b>Tier
+                Up</b><br>Cost:
+            100 Antimatter Orbs</button>
+        <p style="color: rgb(184, 184, 184); font-size: 22.5px; margin-bottom: 20px">Tiering will reset everything
+            prior! It will reset Boost usage and hence Boost Cost, and unlock a new Board with more multipliers and
+            new
+            rarities. Additionally, it gives a Money and Luck Multiplier. Each Tier gives a Tier Point (TP) and one free QP respec that refunds all QP upgrades, with the
+            first Tier giving 2 TP. These TP can be spent on the Skill Tree to buy upgrades like Max buy, unlocking new
+            spawners etc.<br><br> At Tier 1, unlock Rebirth Milestones.</p>
+
+        <!-- Tier Milestones Panel -->
+        <div id="tierMilestones">
+            <p style="font-size: 28px; margin: 0 0 10px 0; color: #c9c9c9;">Tier Milestones</p>
+            <div class="milestone-card" id="milestone-tier1">
+                <div class="milestone-tier-label">Tier 1</div>
+                <div class="milestone-feature-label" id="milestone-tier1-text">Unlock the Skill Tree</div>
+                <div class="milestone-unlock-dot" id="milestone-tier1-dot"></div>
+            </div>
+            <div class="milestone-card" id="milestone-tier2">
+                <div class="milestone-tier-label">Tier 2</div>
+                <div class="milestone-feature-label" id="milestone-tier2-text">Get Tier 2 to reveal the feature!</div>
+                <div class="milestone-unlock-dot" id="milestone-tier2-dot"></div>
+            </div>
+            <div class="milestone-card" id="milestone-tier3">
+                <div class="milestone-tier-label">Tier 3</div>
+                <div class="milestone-feature-label" id="milestone-tier3-text">Get Tier 3 to reveal the feature!</div>
+                <div class="milestone-unlock-dot" id="milestone-tier3-dot"></div>
+            </div>
+            <div class="milestone-card" id="milestone-tier4">
+                <div class="milestone-tier-label">Tier 4</div>
+                <div class="milestone-feature-label" id="milestone-tier4-text">Get Tier 4 to reveal the feature!</div>
+                <div class="milestone-unlock-dot" id="milestone-tier4-dot"></div>
+            </div>
+        </div>
+        <button id="skillTreeToggle" style="font-size: 22.5px; margin-bottom: 20px" onclick="skillTreeToggle()">Go
+            to
+            the Skill Tree (can buy QOL Upgrades)</button>
+        <div id="TPup" style="display: none">
+            <p style="font-size: 36px; margin: 0;">Other ways to gain TP/QP</p>
+            <p id="TPdisplay" style="font-size: 16px">Current TP: 0/0</p>
+            <button id="moneyTP" onclick="TPgain(0)">Get 1 TP<br>Costs $1 Dc</button>
+            <button id="diamondTP" onclick="TPgain(1)">Get 1 TP<br>Costs 10,000 Diamonds</button>
+            <button id="weatherTP" onclick="TPgain(2)">Get 1 TP<br>Requires 10 Weather rolled</button>
+            <button id="orbspawnTP" onclick="TPgain(3)">Get 1 TP<br>Requires 500,000 Orbs spawned</button>
+            <button id="maxRarityQP" onclick="QPgain(0)">Get 1 QP<br>Requires MaxRarityID 40</button>
+            <p id="unlockMWTGTP">Get 7 Max TP to unlock another way to gain TP!</p>
+        </div>
+        <div id="variantIndex"
+            style="display: none; max-height: 400px; height: auto; border: 2px solid #666; flex-direction: column; margin-top: 20px;">
+            <div class="variantHeader"
+                style="width: 100%; height: 60px; background-image: linear-gradient(#eee, #bbb); border-bottom: 2px solid #666;">
+                <p
+                    style="margin: 0; text-align: center; line-height: 60px; color: #444; font-size: 32px; font-weight: bold">
+                    Variant Index</p>
+            </div>
+            <div id="variantList" style="flex: 1; overflow-y: auto; width: 100%; background-color: #222233;">
+                <!-- Variant items will be added here -->
+            </div>
+        </div>
+    </div>
+    <div id="skillTree">
+        <button id="closeSkillTree" onclick="closeSkillTree()">&lt;&lt;</button>
+        <div class="skillTreeTopBar">
+            <p class="skillTreeTitle">Skill Tree</p>
+            <div class="skillTreeRespecActions">
+                <button id="respecButton" class="respecActionButton" onclick="respecSkillTree()">Respec<br>(Refund all TP, -2 Rebirths)</button>
+                <button id="qpRespecButton" class="respecActionButton" onclick="respecQPUpgrades()">Respec QP<br>(0 available)</button>
+                <button id="resetBoostWeatherCostsToggle" class="respecActionButton" onclick="toggleBoostWeatherResetOptions()">Reset Boosts<br>and Weather Costs</button>
+            </div>
+        </div>
+        <div id="skillTreeColumns">
+            <section class="black-section">
+                <h2 class="section-title">Tier Points (TP)</h2>
+                <p id="skillPtsText" style="font-size: 24px; text-align: center; margin-bottom: 5px;">You have 0/0 Tier Points (TP).</p>
+                <p style="font-size: 16px; color: #aaa; margin-bottom: 15px; text-align: center;">Use Tier Points on upgrades. You can refund points using the <b>Respec</b> button.</p>
+                <div class="skillTreeColumns">
+                    <div class="skillTreeColumn" id="column-main">
+                        <p class="columnTitle">Main</p>
+                        <div class="upgradeList"></div>
+                    </div>
+                    <div class="skillTreeColumn" id="column-spawner">
+                        <p class="columnTitle">Spawner</p>
+                        <div class="upgradeList"></div>
+                    </div>
+                    <div class="skillTreeColumn" id="column-boost">
+                        <p class="columnTitle">Boosts</p>
+                        <div class="upgradeList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="blue-section">
+                <h2 class="section-title">QoL Points (QP)</h2>
+                <p id="qolPtsText" style="font-size: 20px; text-align: center; margin-bottom: 5px; color: #a2c8ff;">You have 0/0 QoL Points (QP). Gain 1 QP for every 5 TP and for every Tier.</p>
+                <p style="font-size: 16px; color: #a2c8ffb3; margin-bottom: 15px; text-align: center;">Use a QP respec to refund all QP upgrades. Each Tier grants one QP respec.</p>
+                <div class="skillTreeColumns">
+                    <div class="skillTreeColumn" id="column-rless">
+                        <p class="columnTitle">Reset Less</p>
+                        <div class="upgradeList"></div>
+                    </div>
+                    <div class="skillTreeColumn" id="column-max">
+                        <p class="columnTitle">Max Buy</p>
+                        <div class="upgradeList"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div id="rarities">
+        <div id="raritiesHeader">
+            <p
+                style="margin: 0; text-align: center; line-height: 80px; color: #444; font-size: 48px; font-weight: bold">
+                Rarity list</p>
+            <div class="rarityLuckPicker">
+                <label for="rarityIndexSpawner">Rarity Index luck from Spawner (0 = base):</label>
+                <input id="rarityIndexSpawner" type="number" min="0" max="7" step="1" value="1" aria-label="Spawner to calculate rarity luck from">
+                <button onclick="confirmRarityIndexSpawner()">Confirm</button>
+                <p id="rarityLuckSource">Luck is calculated based on Spawner 1.</p>
+            </div>
+        </div>
+        <div id="raritiesScrollable">
+            <div id="raritiesList" style="width: 100%; margin: 0"></div>
+            <div class="nextRarity">
+                <p class="nextRarityText">To be discovered...</p>
+            </div>
+            <div class="nextRarity">
+                <p class="nextRarityText">To be discovered...</p>
+            </div>
+            <div class="nextRarity">
+                <p class="nextRarityText">To be discovered...</p>
+            </div>
+        </div>
+        <div id="raritiesUnlockedContainer">
+            <p style="font-size: 18px" id="raritiesUnlocked">You unlocked 0 rarities</p>
+            <p id="ropStatsText" title="Rarity Obtained Points is the product of (each rarity's obtained count + 1) across all rarities. Its logarithm increases your Money multiplier, and each 1e50 ROP grants 1 TP.">Rarity Obtained Points (ROP): 1e0 · Money x1.00 · +0 TP</p>
+            <p id="ropExplanation">Multiply (each rarity's obtained count + 1) across all rarities to get ROP. It boosts Money and grants TP at milestones.</p>
+        </div>
+    </div>
+    <div id="settings">
+        <p style="font-size: 24px">Stats/Settings/Info</p>
+        <button onclick="exportGame()">Export (to clipboard)</button>
+        <button onclick="importGame()">Import (from clipboard)</button>
+        <button onclick="exportToFile()">Export to File</button>
+        <button onclick="importFromFile()">Import from File</button>
+        <input type="file" id="saveFileInput" style="display: none;" onchange="handleFileImport(event)">
+        <button style="background-color: #eaa; background-image: none" onclick="hardReset()">Hard reset</button>
+        <p style="font-size: 16px" id="timePlayed">Your Time Played is 0:00:00<br> Your last Rebirth was 0:00:00
+            ago<br>You are in Tier 0 for 0:00:00<br>Your best Luck is x1<br>Total Orbs Spawned: 0<br>Total Weather
+            Rolled: 0</p>
+        <a href="https://discord.com/invite/RRK9Dwzf6P" target="_blank"><button>Join Discord</button></a><br><br>
+        <a href="http://patreon.com/randim82/" target="_blank"><button>Donate to support my development (Patreon)!</button></a><br><br>
+        <button id="notationButton" onclick="changeNotation()">Notation: standard</button><br><br>
+        <div style="display: flex; align-items: center; margin-top: 8px;">
+            <label for="languageSelect" style="font-family: Lexend Deca; margin-right: 8px;">语言 / Language:</label>
+            <select id="languageSelect" onchange="setGameLanguage(this.value)"
+                style="padding: 5px; border-radius: 5px; background: #333; color: white; border: 1px solid #555;">
+                <option value="zh">简体中文</option>
+                <option value="en">English (original)</option>
+            </select>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 5px;">
+            <input type="checkbox" id="hideInfinityButton" onclick="toggleHideInfinity()">
+            <label for="hideInfinityButton" style="font-family: Lexend Deca; margin-left: 5px;">Hide Impossible
+                Rarities in Rarity Index</label>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 5px;">
+            <input type="checkbox" id="showBaseRarity" onclick="showBaseRarity()">
+            <label for="showBaseRarity" style="font-family: Lexend Deca; margin-left: 5px;">Show Base Rarity chance in
+                Rarity Index</label>
+        </div>
+        <div class="rarityLuckPicker settingsRarityPicker" style="margin-top: 14px;">
+            <label for="targetRarityIdInput">Tune base luck for rarity ID (0 = maximum base luck) - PLEASE CHECK the 'Ignore Spawner Luck Upgrades' setting!:</label>
+            <input id="targetRarityIdInput" type="number" min="0" step="1" value="" aria-label="Rarity ID to tune base luck for">
+            <button onclick="confirmTargetRarity()">Set</button>
+            <p id="targetRarityStatus">Sets base luck near the selected rarity's best chance; other rarities can still roll. Enter 0 for maximum base luck.</p>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 5px;">
+            <input type="checkbox" id="ignoreSpawnerLuckToggle" onchange="setIgnoreSpawnerLuck(this.checked)">
+            <label for="ignoreSpawnerLuckToggle" style="font-family: Lexend Deca; margin-left: 5px;">Ignore spawner luck upgrades</label>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 5px;">
+            <input type="checkbox" id="confirmRebirthToggle" checked onchange="setConfirmationPreference('confirmRebirth', this.checked)">
+            <label for="confirmRebirthToggle" style="font-family: Lexend Deca; margin-left: 5px;">Confirm before rebirth (R)</label>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 5px;">
+            <input type="checkbox" id="confirmTierToggle" checked onchange="setConfirmationPreference('confirmTier', this.checked)">
+            <label for="confirmTierToggle" style="font-family: Lexend Deca; margin-left: 5px;">Confirm before tier up</label>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 5px;">
+            <input type="checkbox" id="autoExitWeatherToggle" onchange="setAutoExitWeather(this.checked)">
+            <label for="autoExitWeatherToggle" style="font-family: Lexend Deca; margin-left: 5px;">Auto-exit weather animations</label>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 5px;">
+            <input type="checkbox" id="showProgressBarsToggle" checked onchange="setShowProgressBars(this.checked)">
+            <label for="showProgressBarsToggle" style="font-family: Lexend Deca; margin-left: 5px;">Show Rebirth progress bar</label>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 5px;">
+            <input type="checkbox" id="rebirthProgressLogToggleSettings" onchange="setRebirthProgressScale(this.checked)">
+            <label for="rebirthProgressLogToggleSettings" style="font-family: Lexend Deca; margin-left: 5px;">Use logarithmic Rebirth progress scale (default: linear)</label>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 5px;">
+            <input type="checkbox" id="rebirthAnimationToggle" checked onchange="setProgressionAnimation('rebirth', this.checked)">
+            <label for="rebirthAnimationToggle" style="font-family: Lexend Deca; margin-left: 5px;">Show Rebirth animation</label>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 5px;">
+            <input type="checkbox" id="tierAnimationToggle" checked onchange="setProgressionAnimation('tier', this.checked)">
+            <label for="tierAnimationToggle" style="font-family: Lexend Deca; margin-left: 5px;">Show Tier animation</label>
+        </div>
+        <p style="font-size: 15px; color: #bbb; margin-top: 16px;">Hotkeys: R = Rebirth · W = Roll weather · 1/2/3 = Main upgrades · Shift + 1–7 = Decrease that spawner’s interval · Ctrl + 1–7 = Increase that spawner’s luck</p>
+        <div style="margin-top: 20px;">
+            <p for="difficultySelect" style="color: white; margin-right: 10px;">Difficulty:</p>
+            <select id="difficultySelect" onchange="changeDifficulty()"
+                style="padding: 5px; border-radius: 5px; background: #333; color: white; border: 1px solid #555;">
+                <option value="baby">Baby</option>
+                <option value="easy">Easy</option>
+                <option value="orig">Original</option>
+                <option value="hard">Hard</option>
+                <option value="extreme">Extreme</option>
+            </select>
+            <p style="color: white; margin-right: 10px;">(Only can be changed when you have Rebirth 0). <br>Difficulty
+                affects Diamond gain and Rebirth cost</p>
+        </div>
+    </div>
+    <div id="actionConfirmModal" class="actionConfirmModal" role="dialog" aria-modal="true" aria-labelledby="actionConfirmTitle" hidden>
+        <div class="actionConfirmCard">
+            <p id="actionConfirmTitle" class="actionConfirmTitle">Confirm action</p>
+            <p id="actionConfirmMessage"></p>
+            <button onclick="confirmPendingAction()">Confirm</button>
+            <button onclick="cancelPendingAction()">Cancel</button>
+        </div>
+    </div>
+    <div id="resetBoostWeatherCostsChoiceModal" class="actionConfirmModal" role="dialog" aria-modal="true" aria-labelledby="resetBoostWeatherCostsTitle" hidden>
+        <div class="actionConfirmCard">
+            <p id="resetBoostWeatherCostsTitle" class="actionConfirmTitle">Reset Boosts and Weather Costs</p>
+            <p>Choose how to pay:</p>
+            <button class="resetCostsOptionButton" onclick="chooseBoostWeatherReset('qp')">Permanently lose 1 QP<br>(max QP also decreases by 1)</button>
+            <button class="resetCostsOptionButton" onclick="chooseBoostWeatherReset('rebirth')">Lose 20 Rebirths<br>and force a Rebirth reset</button>
+            <button onclick="closeBoostWeatherResetOptions()">Cancel</button>
+        </div>
+    </div>
+    <section id="tutorialBox" class="tutorial hidden" aria-label="Tutorial">
+        <div class="tutorialTopline">
+            <div>
+                <div id="tutorialStepLabel" class="tutorialStepLabel">TUTORIAL / 01 OF 15</div>
+                <div id="tutorialGoalLabel" class="tutorialGoalLabel">TUTORIAL STEP</div>
+                <div class="tutorialCollapsedSummary">
+                    <span id="tutorialCollapsedProgressText">Briefing complete</span>
+                    <span class="tutorialCollapsedTrack"><span id="tutorialCollapsedProgressFill"></span></span>
+                </div>
+            </div>
+            <button id="tutorialToggle" class="tutorialToggle" type="button" aria-label="Collapse tutorial" aria-expanded="true">⌄</button>
+        </div>
+        <div class="tutorialMain">
+            <p id="tutorialContent" class="tutorialContent" aria-live="polite"></p>
+            <div class="tutorialActions">
+                <div class="tutorialProgress" aria-live="polite">
+                    <span id="tutorialProgressText">Briefing complete</span>
+                    <span class="tutorialProgressTrack"><span id="tutorialProgressFill"></span></span>
+                </div>
+                <button id="tutorialNext" class="tutorialNext" type="button">Next step</button>
+            </div>
+        </div>
+    </section>
+    <p style="position: fixed; bottom: 0px; text-align: right; right: 0px; color: #bbb">Super Rarity Orbs v0.7r,
+        an<br>extension of Demonin's Rarity Orbs<br>Made by randim82</p>
+    <script src="matter.js"></script>
+    <script src="break_eternity.js"></script>
+    <script src="NumberFormating.js"></script>
+    <script src="init.js"></script>
+    <script src="board.js"></script>
+    <script src="script.js"></script>
+    <!-- 简体中文汉化层：切到 English 时整层不运行，页面逐字等于原版 -->
+    <script src="zh/i18n.zh.js"></script>
+    <script src="zh/i18n.zh.text.js"></script>
+    <script src="zh/i18n.zh.more.js"></script>
+    <script src="zh/i18n.zh.patch.js"></script>
+    <script src="zh/i18n.zh.rules.js"></script>
+    <script src="zh/i18n.js"></script>
+    <script defer>//setAutoSave()</script>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T59EVR5986"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-T59EVR5986');
+    </script>
+</body>
+
+</html>
