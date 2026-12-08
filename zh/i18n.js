@@ -148,6 +148,8 @@
 
     function start() {
         document.documentElement.lang = "zh-CN";
+        var titleZh = translate(document.title);
+        if (titleZh !== null) document.title = titleZh;
         var body = document.body;
         if (!body) { setTimeout(start, 20); return; }
         walk(body);

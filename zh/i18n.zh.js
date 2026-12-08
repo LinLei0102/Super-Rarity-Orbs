@@ -204,7 +204,7 @@ Object.assign(window.SRO_DICT, {
   "No new feature unlocked at this tier.": "该层级没有解锁新功能。",
   "extension of Demonin's Rarity Orbs": "Demonin's Rarity Orbs 的扩展版",
   "Made by randim82": "作者：randim82",
-  "Super Rarity Orbs": "Super Rarity Orbs",
+  "Super Rarity Orbs": "超稀有宝珠",
   "Drizzle": "毛毛雨",
   "Rain": "降雨",
   "Thunderstorm": "雷暴",

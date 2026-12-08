@@ -1,6 +1,6 @@
-# Super Rarity Orbs（简体中文汉化）
+# 超稀有宝珠（Super Rarity Orbs）· 简体中文汉化
 
-[Super Rarity Orbs](https://github.com/p-u/Super-Rarity-Orbs) 是 randim82 制作的浏览器增量游戏（Demonin's Rarity Orbs 的扩展版）。
+[Super Rarity Orbs](https://github.com/p-u/Super-Rarity-Orbs)（中文译名**《超稀有宝珠》**）是 randim82 制作的浏览器增量游戏（Demonin's Rarity Orbs 的扩展版）。
 本仓库是它的**简体中文汉化分支**：游戏本体原样保留，另加一层中英双语运行层，默认中文，可随时切回英文对照原文。
 
 - 在线游玩：<https://linlei0102.github.io/Super-Rarity-Orbs/>
@@ -70,6 +70,6 @@
 
 ## English
 
-This is a Simplified Chinese localization branch of Super Rarity Orbs. Open `index.html` and switch
+This is a Simplified Chinese localization branch of Super Rarity Orbs (中文名《超稀有宝珠》). Open `index.html` and switch
 **语言 / Language** in the Settings panel to `English (original)` to play the untouched original text.
 The patch is a runtime overlay; only the language selector and the tutorial typewriter were touched.

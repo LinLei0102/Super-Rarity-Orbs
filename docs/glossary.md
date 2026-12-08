@@ -6,7 +6,8 @@
 
 | 原文 | 说明 |
 | --- | --- |
-| Super Rarity Orbs / Rarity Orbs | 游戏名 |
+| Super Rarity Orbs | **超稀有宝珠** | 游戏名；正文首次出现写「《超稀有宝珠》(Super Rarity Orbs)」，标题栏与页脚直接用中文 |
+| Rarity Orbs | 保留英文 | 前作《Demonin's Rarity Orbs》为系列名，不译 |
 | Demonin's / randim82 / Patreon / Discord | 作者、平台、社区专名 |
 | AP / TP / QP / WP / WPower / ROP | 游戏内货币与点数缩写，中文后面用括号保留 |
 | MN-1 / SPW-2 / BST-3 / RL-4 / MAX-5 / AUTO-1 | 技能树与自动化编号：**显示层**按下表译成中文，存档内仍是原 id，英文模式还原 |
