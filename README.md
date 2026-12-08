@@ -3,6 +3,8 @@
 [Super Rarity Orbs](https://github.com/p-u/Super-Rarity-Orbs) 是 randim82 制作的浏览器增量游戏（Demonin's Rarity Orbs 的扩展版）。
 本仓库是它的**简体中文汉化分支**：游戏本体原样保留，另加一层中英双语运行层，默认中文，可随时切回英文对照原文。
 
+- 在线游玩：<https://linlei0102.github.io/Super-Rarity-Orbs/>
+- GitHub 仓库：<https://github.com/LinLei0102/Super-Rarity-Orbs>
 - 上游仓库：<https://github.com/p-u/Super-Rarity-Orbs>
 - 上游分支：`main`（汉化时的提交快照，见 `baseline/README.md` 中的文件哈希）
 - 游戏版本：v0.7r
